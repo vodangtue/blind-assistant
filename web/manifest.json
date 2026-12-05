@@ -1,0 +1,19 @@
+{
+  "name": "Trợ Lý Thị Giác AI — Dual-Loop Indoor Assistant",
+  "short_name": "BlindAssist AI",
+  "description": "Trợ lý thị giác AI Dual-Loop chạy ngoại tuyến cho người khiếm thị trong nhà.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><rect width='128' height='128' rx='28' fill='%230b0d12'/><circle cx='64' cy='64' r='36' fill='none' stroke='%2300e5ff' stroke-width='8'/><circle cx='64' cy='64' r='14' fill='%2300e5ff'/></svg>",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

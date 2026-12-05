@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Trợ Lý Thị Giác AI</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 100% Full-Screen Camera Only — Zero Buttons, Pure Voice Interaction -->
+  <main id="stage" class="stage" aria-label="Camera Trợ lý Thị giác AI. Chạm bất kỳ đâu trên màn hình để kích hoạt giọng nói.">
+    <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+    <canvas id="hud-canvas" class="hud-canvas" aria-hidden="true"></canvas>
+
+    <!-- Non-interactive Model Loading Progress (auto-hides once ready) -->
+    <div id="loading-hud" class="loading-hud" role="status" aria-live="polite">
+      <div class="loading-row">
+        <div class="loading-meta">
+          <span>Nhận diện (YOLO11n)</span>
+          <span id="det-progress-text">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="det-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+      <div class="loading-row">
+        <div class="loading-meta">
+          <span>Độ sâu (Depth Anything V2)</span>
+          <span id="depth-progress-text">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="depth-progress-bar" class="progress-fill depth"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Local Client-Side AI (YOLO11n via ONNX Runtime Web) -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

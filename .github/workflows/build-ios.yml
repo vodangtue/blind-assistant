@@ -1,0 +1,74 @@
+name: Build iOS App (.ipa)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 for Core ML export
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Export YOLO11n Core ML (.mlpackage with NMS for Apple Neural Engine)
+        run: |
+          pip install --upgrade pip
+          pip install ultralytics coremltools
+          mkdir -p ios/BlindAssistant/Resources
+          python - << 'EOF'
+          import shutil
+          from ultralytics import YOLO
+
+          model = YOLO("yolo11n.pt")
+          exported = model.export(format="coreml", nms=True, imgsz=640, half=True)
+          shutil.move(str(exported), "ios/BlindAssistant/Resources/YOLO11n.mlpackage")
+          print("Exported Core ML package to ios/BlindAssistant/Resources/YOLO11n.mlpackage")
+          EOF
+
+      - name: Install XcodeGen and generate Xcode project
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build unsigned iOS app (ARM64 iphoneos)
+        working-directory: ios
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          xcodebuild \
+            -project BlindAssistant.xcodeproj \
+            -scheme BlindAssistant \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            GEMINI_API_KEY="$GEMINI_API_KEY" \
+            build
+
+      - name: Package BlindAssistant-iOS.ipa
+        working-directory: ios
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/BlindAssistant.app dist/Payload/
+          cd dist
+          zip -r ../BlindAssistant-iOS.ipa Payload
+          ls -lh ../BlindAssistant-iOS.ipa
+
+      - name: Upload BlindAssistant-iOS.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlindAssistant-iOS-ipa
+          path: ios/BlindAssistant-iOS.ipa
+          retention-days: 30

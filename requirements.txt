@@ -1,0 +1,21 @@
+# Core Computer Vision & Edge Models (Loop 1)
+ultralytics>=8.3.0
+opencv-python>=4.10.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# Depth Estimation (Depth Anything V2 Small)
+torch>=2.2.0
+transformers>=4.44.0
+onnxruntime>=1.18.0
+
+# Conversational AI Agent (Loop 2)
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+
+# Audio: Interruptible Vietnamese TTS & STT
+edge-tts>=6.1.12
+pygame>=2.6.0
+SpeechRecognition>=3.10.4
+# Optional on Windows for microphone STT (falls back to CLI text input if missing):
+# pyaudio>=0.2.14

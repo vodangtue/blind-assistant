@@ -1,0 +1,47 @@
+name: BlindAssistant
+options:
+  bundleIdPrefix: com.khkt
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    ENABLE_BITCODE: NO
+
+targets:
+  BlindAssistant:
+    type: application
+    platform: iOS
+    sources:
+      - path: BlindAssistant/Sources
+      - path: BlindAssistant/Resources
+        optional: true
+    info:
+      path: BlindAssistant/Info.plist
+      properties:
+        CFBundleDisplayName: "BlindAssist AI"
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSCameraUsageDescription: "Ứng dụng cần quyền Camera để phát hiện vật cản và hỗ trợ người khiếm thị."
+        NSMicrophoneUsageDescription: "Ứng dụng cần quyền Micro để bạn tương tác hoàn toàn bằng giọng nói."
+        NSSpeechRecognitionUsageDescription: "Ứng dụng cần nhận diện giọng nói tiếng Việt để điều khiển trợ lý AI."
+        GEMINI_API_KEY: "$(GEMINI_API_KEY)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khkt.blindassistant
+        PRODUCT_NAME: BlindAssistant
+        INFOPLIST_FILE: BlindAssistant/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        GEMINI_API_KEY: ""

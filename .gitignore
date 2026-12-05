@@ -1,0 +1,26 @@
+# Secrets & local env
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Large model weights (auto-downloaded/exported at runtime or in CI)
+*.pt
+*.onnx
+*.mlpackage/
+web/models/*.onnx
+
+# iOS build artifacts
+ios/build/
+ios/dist/
+ios/*.xcodeproj/
+ios/*.ipa
+ios/BlindAssistant/Resources/*.mlpackage/
+
+# OS
+.DS_Store
+Thumbs.db
