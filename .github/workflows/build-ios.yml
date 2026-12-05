@@ -21,16 +21,21 @@ jobs:
       - name: Export YOLO11n Core ML (.mlpackage with NMS for Apple Neural Engine)
         run: |
           pip install --upgrade pip
-          pip install ultralytics coremltools
+          pip install "numpy<2.0" "torch==2.5.1" "torchvision==0.20.1" "coremltools==8.1" "ultralytics==8.3.179"
           mkdir -p ios/BlindAssistant/Resources
           python - << 'EOF'
           import shutil
+          from pathlib import Path
           from ultralytics import YOLO
 
           model = YOLO("yolo11n.pt")
-          exported = model.export(format="coreml", nms=True, imgsz=640, half=True)
-          shutil.move(str(exported), "ios/BlindAssistant/Resources/YOLO11n.mlpackage")
-          print("Exported Core ML package to ios/BlindAssistant/Resources/YOLO11n.mlpackage")
+          # Core ML export automatically targets FP16 on Apple Silicon / Neural Engine
+          exported = Path(model.export(format="coreml", nms=True, imgsz=640))
+          dest = Path("ios/BlindAssistant/Resources/YOLO11n.mlpackage")
+          if dest.exists():
+              shutil.rmtree(dest)
+          shutil.move(str(exported), str(dest))
+          print("Successfully exported Core ML model to:", dest)
           EOF
 
       - name: Install XcodeGen and generate Xcode project
@@ -62,6 +67,7 @@ jobs:
         run: |
           mkdir -p dist/Payload
           cp -R build/Build/Products/Release-iphoneos/BlindAssistant.app dist/Payload/
+          ls -la dist/Payload/BlindAssistant.app/
           cd dist
           zip -r ../BlindAssistant-iOS.ipa Payload
           ls -lh ../BlindAssistant-iOS.ipa

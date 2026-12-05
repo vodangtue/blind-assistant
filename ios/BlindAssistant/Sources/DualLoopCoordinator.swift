@@ -10,9 +10,9 @@ final class DualLoopCoordinator: ObservableObject {
     @Published var interruptActive: Bool = false
     @Published var fps: Double = 0
 
-    let vision = VisionLiDARManager()
-    private let spatial = SpatialFilter()
-    private let audio = AudioVoiceManager()
+    nonisolated let vision = VisionLiDARManager()
+    private nonisolated let spatial = SpatialFilter()
+    private nonisolated let audio = AudioVoiceManager()
     private lazy var agent = GeminiAgent(
         getFrameJPEG: { [weak self] in self?.vision.captureLatestJPEG() },
         setRadarTarget: { [weak self] obj in self?.spatial.setTarget(obj) ?? "" }

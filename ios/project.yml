@@ -19,7 +19,7 @@ targets:
     platform: iOS
     sources:
       - path: BlindAssistant/Sources
-      - path: BlindAssistant/Resources
+      - path: BlindAssistant/Resources/YOLO11n.mlpackage
         optional: true
     info:
       path: BlindAssistant/Info.plist
